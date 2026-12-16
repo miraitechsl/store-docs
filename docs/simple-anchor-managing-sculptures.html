@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing Large Sculptures – MIRAI TECH Docs</title>
+<meta name="description" content="For Second Life sculptors, handling large-scale sculptures can be a hassle because objects cannot link together when too far apart. You might see the…">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Sora:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('mt-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},4000)}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="MIRAI TECH documentation home">
+    <img src="../assets/img/logo.png" alt="MIRAI TECH" width="200" height="22"><span>Docs</span>
+  </a>
+  <div class="spacer"></div>
+  <a class="top-link" href="https://marketplace.secondlife.com/stores/255609" target="_blank" rel="noopener">Store</a>
+  <button class="icon-btn" id="theme-toggle" aria-label="Switch colour theme"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation"><ul><li><a class="nav-link" href="../index.html">Overview</a></li></ul><p class="nav-title">Buildings and Structures</p><ul><li><a class="nav-link" href="advanced-lightspeed-simple-anchor-rez-box.html">Advanced Lightspeed Simple Anchor Rez Box</a><ul class="nav-sub"><li class="nav-sublabel"><span class="pill">Tutorials</span></li><li><a class="nav-link tut active" href="simple-anchor-managing-sculptures.html" aria-current="page"><svg class="nchev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span>Managing Large Sculptures</span></a><ul class="toc" aria-label="On this page"><li><a href="#design-your-sculpture">Design Your Sculpture</a></li><li><a href="#prepare-your-sculpture">Prepare Your Sculpture</a></li><li><a href="#configure-the-simple-anchor-rez-box">Configure the Simple Anchor Rez Box</a></li><li><a href="#positioning-and-scaling">Positioning and Scaling</a></li><li><a href="#final-adjustments">Final Adjustments</a></li><li><a href="#benefits-for-sculptors">Benefits for Sculptors</a></li></ul></li><li><a class="nav-link tut" href="simple-anchor-efficient-event-setup.html"><svg class="nchev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span>Efficient Event Setup</span></a></li><li><a class="nav-link tut" href="simple-anchor-building-race-tracks.html"><svg class="nchev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span>Building and Managing Race Tracks</span></a></li></ul></li></ul><p class="nav-title">Music</p><ul><li><span class="nav-soon">OpenOwl MIDI Piano<span class="pill muted">Soon</span></span></li><li><span class="nav-soon">Classical Piano Soundpack<span class="pill muted">Soon</span></span></li></ul></nav>
+  <div class="scrim"></div>
+  <main id="main">
+<div class="page">
+<header class="doc-head">
+  <span class="tile big"><svg class="gicon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="33" r="8"/><rect x="26" y="25" width="16" height="16" rx="2"/><path d="M24 6l9 14H15z"/></svg></span>
+  <div>
+    <p class="crumbs"><a href="../index.html">Overview</a><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>Buildings and Structures<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><a href="advanced-lightspeed-simple-anchor-rez-box.html">Advanced Lightspeed Simple Anchor Rez Box</a></p>
+    <h1>Managing Large Sculptures</h1>
+    <p class="meta"><span class="pill solid">Tutorial</span><span class="pill muted"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><time datetime="2026-12-16">Updated December 16, 2026</time></span></p>
+  </div>
+</header>
+<article>
+<section>
+<p class="lead">For Second Life sculptors, handling large-scale sculptures can be a hassle because objects cannot link
+        together when too far apart. You might see the error "Link failed -
+        Unable to link any pieces - pieces are too far apart". The Simple Anchor system solves this problem and allows
+        for easy adjustments in positioning,
+        rotation,
+        and scaling
+        of both individual objects and linksets as if they were linked together. Here's how you can use the Simple
+        Anchor effectively for your
+        sculpture
+        projects.</p>
+</section>
+<section>
+<h2 id="design-your-sculpture">Design Your Sculpture<a aria-label="Copy link to Design Your Sculpture" class="anchor" href="#design-your-sculpture">#</a></h2>
+<p>Start by envisioning the design of your sculpture. Consider the overall
+        appearance, dimensions, and how it might be segmented into multiple objects if needed, keeping in mind
+        that linksets
+        are supported by the Simple Anchor system.
+    </p>
+<figure><img alt="plan out elephant placement" loading="lazy" src="../assets/media/simple-anchor/elephant-plan.jpg"/></figure>
+<p>In this example, we have three elephants sculptures - main, rez 1, and rez 2. Imagine we want to group the
+        three
+        elephants together into one sculpture for an exhibition. You can link elephants together, but this limits your
+        ability to
+        adjust each one’s size independently, as you would with
+        separate objects. Unlinking an elephant from a linkset also requires selecting all of its
+        links, which can be cumbersome in sculptures with many parts.</p>
+<p>
+        The Simple Anchor system allows you to group objects together
+        without the
+        complications of linking them together. Let's go through the process of preparing this sculpture step-by-step.
+    </p>
+</section>
+<section>
+<h2 id="prepare-your-sculpture">Prepare Your Sculpture<a aria-label="Copy link to Prepare Your Sculpture" class="anchor" href="#prepare-your-sculpture">#</a></h2>
+<ul>
+<li><strong>Segment If Necessary:</strong> One good way to segment your sculpture is to consider the <a href="https://wiki.secondlife.com/wiki/Linkability_Rules" rel="noopener" target="_blank">linkability rules</a>. Large
+            linksets with
+            prim distances almost over the linkable distance will "collapse" when they are scaled up, so you should
+            always divide
+            those linksets
+            into separate objects. In this example, each elephant is a separate object, which allows them to be
+            farther apart from one another than what linkability rules allow.</li>
+<li><strong>Load the Simple Anchor Child Scripts:</strong> Make sure the Simple Anchor Child script has
+            permissions set to "no transfer" in your inventory, then drag the script into each
+            object of your sculpture. For our elephants, the script should be placed in elephants rez 1 and rez 2.</li>
+</ul>
+</section>
+<section>
+<h2 id="configure-the-simple-anchor-rez-box">Configure the Simple Anchor Rez Box<a aria-label="Copy link to Configure the Simple Anchor Rez Box" class="anchor" href="#configure-the-simple-anchor-rez-box">#</a></h2>
+<ul>
+<li><strong>Load the Simple Anchor Parent Script:</strong> Activate the object that would become the rez box by
+            instructions in the 'Tips for Builders' notecard.
+            Make sure
+            the Simple Anchor Parent script has
+            permissions set to "no transfer" in your inventory, then drag the script into the object. For this
+            sculpture, the 'main' elephant will be the rez box for the other two elephants, so the parent script will be
+            put there.
+        </li>
+<li><strong>Setup the Rez Box:</strong> With the setup script, configure the auto-scaling feature. This setup is
+            crucial as it ensures the rest of your sculpture will scale uniformly with changes in the scale of the rez
+            box. In addition, the "Auto Delete" and "Auto Rez" features will make your
+            sculpture behave as one object by rezzing and derezzing elephants at the same time.
+            <figure><img alt="dragging setup into object" loading="lazy" src="../assets/media/simple-anchor/setup.jpg"/></figure>
+</li>
+<li><strong>Load the Sculpture into the Rez Box:</strong> Place all components of your sculpture into the rez
+            box’s inventory. In this example, drag elephants rez 1 and rez 2 into the 'main' elephant's inventory.
+            Remember to "Save" the positions first by following the instructions 'Tips for Builders' notecard.
+        </li>
+</ul>
+</section>
+<section>
+<h2 id="positioning-and-scaling">Positioning and Scaling<a aria-label="Copy link to Positioning and Scaling" class="anchor" href="#positioning-and-scaling">#</a></h2>
+<ul>
+<li><strong>Rez and Position Your Sculpture:</strong> Use the rez box to place your sculpture at the desired
+            location.</li>
+<li><strong>Adjust as Needed:</strong> Once the sculpture is in place, you may need to refine the positioning or
+            orientation. Since the rez box centrally controls these adjustments, it ensures that changes are uniformly
+            applied to all parts or linksets.
+            <figure><img alt="dragging and scaling the elephant" loading="lazy" src="../assets/media/simple-anchor/elephant-move.gif"/></figure>
+</li>
+<li><strong>Easy Duplication:</strong> Duplicating your sculpture has never been as easy as with the Simple
+            Anchor system. Not only can you duplicate the entire sculpture just by duplicating the rez box, the new copy
+            will maintain the scale too. This is useful for sculptures with repeated elements.</li>
+
+</ul><figure><img alt="duplicating the elephant" loading="lazy" src="../assets/media/simple-anchor/duplicate%20elephant.gif"/></figure>
+</section>
+<section>
+<h2 id="final-adjustments">Final Adjustments<a aria-label="Copy link to Final Adjustments" class="anchor" href="#final-adjustments">#</a></h2>
+<ul>
+<li><strong>Inspect Your Sculpture:</strong> Review your sculpture from various angles to ensure everything is
+            aligned perfectly and appears as intended.</li>
+<li><strong>Make Necessary Tweaks:</strong> If any part of the sculpture needs further adjustment, use the rez
+            box to make these changes efficiently.</li>
+</ul>
+</section>
+<section>
+<h2 id="benefits-for-sculptors">Benefits for Sculptors<a aria-label="Copy link to Benefits for Sculptors" class="anchor" href="#benefits-for-sculptors">#</a></h2>
+<p>Utilizing a rez box with auto-scaling capabilities greatly simplifies the logistical challenges associated with
+        creating large sculptures in Second Life. This tool not only aids in the convenient placement and scaling of
+        artworks but also supports the inclusion of both individual objects and linksets, offering great flexibility.
+        Sculptors can focus more on the artistic aspect of their work without being bogged down by technical
+        constraints, allowing for more dynamic and innovative sculptures that can be easily adapted to different spaces
+        or exhibition requirements.</p>
+<p>This method empowers sculptors to handle complex sculptures with ease, enhancing both the creative process and
+        the presentation of virtual art.</p>
+</section>
+</article>
+<nav class="pager" aria-label="Pages"><a class="prev" href="advanced-lightspeed-simple-anchor-rez-box.html"><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span><small>Previous</small><strong>Advanced Lightspeed Simple Anchor Rez Box</strong></span></a><a class="next" href="simple-anchor-efficient-event-setup.html"><span><small>Next</small><strong>Efficient Event Setup</strong></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></nav>
+</div>
+    <footer class="foot">MIRAI TECH documentation for products sold on the <a href="https://marketplace.secondlife.com/stores/255609" target="_blank" rel="noopener">Second Life Marketplace</a>. Last updated <time datetime="2026-12-16">December 16, 2026</time>.</footer>
+  </main>
+</div>
+</body>
+</html>

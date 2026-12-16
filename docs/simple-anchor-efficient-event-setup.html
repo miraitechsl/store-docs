@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Event Setup – MIRAI TECH Docs</title>
+<meta name="description" content="Event planners and venue managers in Second Life can significantly streamline the process of setting up and dismantling event spaces using the Simple…">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Sora:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('mt-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},4000)}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="MIRAI TECH documentation home">
+    <img src="../assets/img/logo.png" alt="MIRAI TECH" width="200" height="22"><span>Docs</span>
+  </a>
+  <div class="spacer"></div>
+  <a class="top-link" href="https://marketplace.secondlife.com/stores/255609" target="_blank" rel="noopener">Store</a>
+  <button class="icon-btn" id="theme-toggle" aria-label="Switch colour theme"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation"><ul><li><a class="nav-link" href="../index.html">Overview</a></li></ul><p class="nav-title">Buildings and Structures</p><ul><li><a class="nav-link" href="advanced-lightspeed-simple-anchor-rez-box.html">Advanced Lightspeed Simple Anchor Rez Box</a><ul class="nav-sub"><li class="nav-sublabel"><span class="pill">Tutorials</span></li><li><a class="nav-link tut" href="simple-anchor-managing-sculptures.html"><svg class="nchev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span>Managing Large Sculptures</span></a></li><li><a class="nav-link tut active" href="simple-anchor-efficient-event-setup.html" aria-current="page"><svg class="nchev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span>Efficient Event Setup</span></a><ul class="toc" aria-label="On this page"><li><a href="#design-the-event-space">Design the Event Space</a></li><li><a href="#place-and-configure-the-rez-box">Place and Configure the Rez Box</a></li><li><a href="#rezzing-and-positioning">Rezzing and Positioning</a></li><li><a href="#accurate-placement-of-the-rez-box">Accurate Placement of the Rez Box</a></li><li><a href="#efficient-event-teardown">Efficient Event Teardown</a></li><li><a href="#reusing-and-adapting-setups">Reusing and Adapting Setups</a></li><li><a href="#benefits-for-event-planners">Benefits for Event Planners</a></li></ul></li><li><a class="nav-link tut" href="simple-anchor-building-race-tracks.html"><svg class="nchev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span>Building and Managing Race Tracks</span></a></li></ul></li></ul><p class="nav-title">Music</p><ul><li><span class="nav-soon">OpenOwl MIDI Piano<span class="pill muted">Soon</span></span></li><li><span class="nav-soon">Classical Piano Soundpack<span class="pill muted">Soon</span></span></li></ul></nav>
+  <div class="scrim"></div>
+  <main id="main">
+<div class="page">
+<header class="doc-head">
+  <span class="tile big"><svg class="gicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 20h36M16 5v8M32 5v8"/><rect x="14" y="27" width="6" height="6" rx="1"/><rect x="28" y="27" width="6" height="6" rx="1"/></svg></span>
+  <div>
+    <p class="crumbs"><a href="../index.html">Overview</a><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>Buildings and Structures<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><a href="advanced-lightspeed-simple-anchor-rez-box.html">Advanced Lightspeed Simple Anchor Rez Box</a></p>
+    <h1>Efficient Event Setup</h1>
+    <p class="meta"><span class="pill solid">Tutorial</span><span class="pill muted"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><time datetime="2026-12-16">Updated December 16, 2026</time></span></p>
+  </div>
+</header>
+<article>
+<p class="lead">Event planners and venue managers in Second Life can significantly streamline the process of setting up
+    and dismantling event spaces using the Simple Anchor rez box. This tutorial will guide you through
+    how to use the features of Simple Anchor effectively, ensuring precise control over your event elements.</p>
+<section>
+<h2 id="design-the-event-space">Design the Event Space<a aria-label="Copy link to Design the Event Space" class="anchor" href="#design-the-event-space">#</a></h2>
+<p>Place all of the necessary items in your events area, including structures
+        and decorations. Then add the Simple Anchor Child script in every object. This will
+        help keep track of their positions through the rez box.</p>
+</section>
+<section>
+<h2 id="place-and-configure-the-rez-box">Place and Configure the Rez Box<a aria-label="Copy link to Place and Configure the Rez Box" class="anchor" href="#place-and-configure-the-rez-box">#</a></h2>
+<ul>
+<li><strong>Learn the Tips:</strong> Refer to the "Tips for Builders" notecard for comprehensive
+            instructions on setting permissions and activating
+            your rez box.</li>
+<li><strong>Position the Rez Box:</strong> Set the rez box at a strategic location within your
+            venue. This location will act as the reference point from which all items will be rezzed. Save
+            the positions of the event items using the “Save” button in the menu.
+            <figure><img alt="event rez box placement" loading="lazy" src="../assets/media/simple-anchor/event%20rez%20box%20placement.gif"/></figure>
+</li>
+<li><strong>Prepare Your Inventory:</strong> Collect all necessary elements such as stages, seating,
+            decorations, and lighting. It's important to add the Simple Anchor Child script to the elements and save
+            them before
+            dragging them into your
+            inventory.</li>
+<li><strong>Load into the Rez Box:</strong> Place all these objects into the Simple Anchor rez box's
+            inventory. This step prepares them for unified management through the rez box.</li>
+</ul>
+</section>
+<section>
+<h2 id="rezzing-and-positioning">Rezzing and Positioning<a aria-label="Copy link to Rezzing and Positioning" class="anchor" href="#rezzing-and-positioning">#</a></h2>
+<ul>
+<li><strong>Rez the Rez Box:</strong> When ready, select the 'Rez' option
+            from the rez box menu. This allows you to deploy all items at once.</li>
+<li><strong>Adjust Entire Setup:</strong> Since objects are rezzed relative to the rez box's
+            position and scale, you can move or rotate the entire setup as needed by adjusting the
+            rez box itself. This is particularly useful for aligning your setup perfectly with the venue's
+            layout.
+            <figure><img alt="event rez box dragging" loading="lazy" src="../assets/media/simple-anchor/event%20reposition.gif"/></figure>
+</li>
+<li><strong>Precise scale adjustments:</strong> Use the Simple Anchor to calculate the global bounds of all
+            event items. If you know the dimensions of your event space, this will be an extremely useful feature for
+            precisely fitting your objects.</li>
+
+</ul><figure><img alt="event rez box resize" loading="lazy" src="../assets/media/simple-anchor/event%20resize.gif"/></figure>
+</section>
+<section>
+<h2 id="accurate-placement-of-the-rez-box">Accurate Placement of the Rez Box<a aria-label="Copy link to Accurate Placement of the Rez Box" class="anchor" href="#accurate-placement-of-the-rez-box">#</a></h2>
+<p>Positioning your rez box exactly where you need in the sim has never been easier. The Simple Anchor rez
+        box comes
+        with Position Locking built-in, which allows the rez box to automatically move to a set position. Here are the
+        steps to configure this setting and maximize its features for your event.
+    </p>
+<ul>
+<li><strong>Position the Rez Box:</strong> Place the rez box at a location where you want it to appear each time
+            it is rezzed. This could be in the middle of a sim for large platform rezzing, or at sim corners for easy
+            locating.</li>
+<li><strong>Lock the Axes:</strong> Add the setup script into the rez box. You will see a menu with options to
+            lock each individual axis. The result of locking the axes are listed below.
+            <ul>
+<li><strong>Locking X &amp; Y axes:</strong> Moves the rez box to the current x-y coordinates at any
+                    altitude it is
+                    rezzed. Useful for keeping rezzed items within the sim boundaries.</li>
+<li><strong>Locking Z axis:</strong> Moves the rez box to the current z-coordinate anywhere it is
+                    rezzed.
+                    Suitable for rezzing skyboxes and platforms.</li>
+</ul>
+            Select 'Lock X' and 'Lock Y' to save the event position. You will see the coordinates registered in the
+            menu.
+            <figure><img alt="setup menu" loading="lazy" src="../assets/media/simple-anchor/lock%20position.jpg"/></figure>
+</li>
+<li><strong>Save Settings:</strong> Click 'Done' when finished.</li>
+</ul>
+<p>When the rez box is rezzed again, it will move to the locked position.</p>
+<figure><img alt="popup menu asking to move to default position" loading="lazy" src="../assets/media/simple-anchor/move-to-lock.gif"/></figure>
+</section>
+<section>
+<h2 id="efficient-event-teardown">Efficient Event Teardown<a aria-label="Copy link to Efficient Event Teardown" class="anchor" href="#efficient-event-teardown">#</a></h2>
+<ul>
+<li>
+<p><strong>Derez and Clear</strong>: To clear the venue, simply click “Derez” in the menu, which will
+                automatically
+                remove all the rezzed items quickly and cleanly.</p>
+</li>
+</ul>
+</section>
+<section>
+<h2 id="reusing-and-adapting-setups">Reusing and Adapting Setups<a aria-label="Copy link to Reusing and Adapting Setups" class="anchor" href="#reusing-and-adapting-setups">#</a></h2>
+<ul>
+<li><strong>Save and Reuse Configurations:</strong> If you find a setup particularly effective, save
+            the rez box for future use. This allows you to deploy proven setups quickly at new events.</li>
+<li><strong>Adapt for New Venues:</strong> Load your saved setups and make necessary adjustments
+            using the rez box to align with different venue sizes or themes.</li>
+</ul>
+</section>
+<section>
+<h2 id="benefits-for-event-planners">Benefits for Event Planners<a aria-label="Copy link to Benefits for Event Planners" class="anchor" href="#benefits-for-event-planners">#</a></h2>
+<ul>
+<li><strong>Streamlined Setup and Teardown:</strong> Simplifies the physical setup, allowing you to
+            focus more on the event’s creative and operational aspects.</li>
+<li><strong>Consistent Event Quality:</strong> Ensures each event setup is consistent and aligned,
+            reducing errors and enhancing the attendee experience.</li>
+<li><strong>Operational Efficiency:</strong> Saves significant time and labor, especially beneficial
+            during events with tight schedules or quick turnaround needs.</li>
+</ul>
+</section>
+<p>This approach not only enhances the efficiency of event management but also ensures that your setups are
+    adaptable, precise, and easily replicable, making every event a success.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="prev" href="simple-anchor-managing-sculptures.html"><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg><span><small>Previous</small><strong>Managing Large Sculptures</strong></span></a><a class="next" href="simple-anchor-building-race-tracks.html"><span><small>Next</small><strong>Building and Managing Race Tracks</strong></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></nav>
+</div>
+    <footer class="foot">MIRAI TECH documentation for products sold on the <a href="https://marketplace.secondlife.com/stores/255609" target="_blank" rel="noopener">Second Life Marketplace</a>. Last updated <time datetime="2026-12-16">December 16, 2026</time>.</footer>
+  </main>
+</div>
+</body>
+</html>
