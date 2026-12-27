@@ -362,7 +362,7 @@
   color: var(--ink);
 }
 
-.btn {
+.rd-page .btn {
   cursor: pointer;
   font-family: var(--font-text);
   font-size: 0.92rem;
@@ -370,16 +370,16 @@
   white-space: nowrap;
 }
 
-.btn.full {
+.rd-page .btn.full {
   width: 100%;
 }
 
-.btn.sm {
+.rd-page .btn.sm {
   padding: 0.5rem 0.95rem;
   font-size: 0.85rem;
 }
 
-.btn:disabled {
+.rd-page .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -653,8 +653,8 @@
 
 .rd-action-callout {
   padding: 1.15rem 1.3rem;
-  border: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  border: 2px solid var(--ok-color);
+  background: color-mix(in srgb, var(--ok-color) 8%, var(--bg));
   border-radius: var(--radius);
   display: flex;
   flex-direction: column;
@@ -665,7 +665,7 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ok-color);
 }
 
 .rd-action-callout .rd-callout-text {

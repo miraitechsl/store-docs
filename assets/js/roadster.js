@@ -80,7 +80,9 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (!r.ok) {
-          throw new Error(sanitizeUserError(data && data.error, r.status));
+          var err = new Error(sanitizeUserError(data && data.error, r.status));
+          err.status = r.status;
+          throw err;
         }
         return data;
       });
@@ -285,6 +287,15 @@
       username: null,
       avatarId: null
     };
+    var receiptPollTimer = null;
+    var receiptPollStartedAt = 0;
+
+    function stopReceiptPolling() {
+      if (receiptPollTimer) {
+        clearInterval(receiptPollTimer);
+        receiptPollTimer = null;
+      }
+    }
 
     var previewBanner = $('#preview-banner');
     var modeNotice = $('#mode-notice');
@@ -380,6 +391,7 @@
     }).catch(function () {});
 
     function clearVerification() {
+      stopReceiptPolling();
       verification = { token: null, username: null, avatarId: null };
       verifiedBox.hidden = true;
       avatarInput.disabled = false;
@@ -475,7 +487,24 @@
       });
     });
 
+    function findMatchingEntry(entries, item) {
+      var list = Array.isArray(entries) ? entries : [];
+      var i;
+      if (item.paymentId) {
+        for (i = 0; i < list.length; i++) {
+          if (list[i].paymentId && list[i].paymentId === item.paymentId) return list[i];
+        }
+      }
+      for (i = 0; i < list.length; i++) {
+        if (list[i].productId === item.productId && Number(list[i].amount) === Number(item.amount)) {
+          return list[i];
+        }
+      }
+      return null;
+    }
+
     function renderReceipt(data) {
+      stopReceiptPolling();
       receiptBox.textContent = '';
 
       var head = document.createElement('div');
@@ -498,11 +527,13 @@
       head.appendChild(refEl);
       receiptBox.appendChild(head);
 
+      var trackedItems = [];
       var list = document.createElement('div');
       list.className = 'rd-status-list';
       (data.payments || []).forEach(function (item) {
         var card = document.createElement('div');
         card.className = 'rd-status-grid';
+        var statusValEl = null;
 
         var fields = [
           ['Model', item.productName || item.modelName, ''],
@@ -510,7 +541,7 @@
           ['Payment status', 'Pending at in-world kiosk', 'warn'],
           ['Payment ID', item.paymentId, 'mono']
         ];
-        fields.forEach(function (f) {
+        fields.forEach(function (f, idx) {
           var cell = document.createElement('div');
           var lbl = document.createElement('span');
           lbl.className = 'rd-status-label';
@@ -518,11 +549,20 @@
           var val = document.createElement('span');
           val.className = 'rd-status-value ' + f[2];
           val.textContent = f[1];
+          if (idx === 2) statusValEl = val;
           cell.appendChild(lbl);
           cell.appendChild(val);
           card.appendChild(cell);
         });
         list.appendChild(card);
+        trackedItems.push({
+          paymentId: item.paymentId,
+          productId: item.productId,
+          productName: item.productName || item.modelName,
+          amount: item.amount,
+          status: 'pending',
+          statusEl: statusValEl
+        });
       });
       receiptBox.appendChild(list);
 
@@ -538,7 +578,7 @@
       calloutText.textContent = 'Rez your Delivery / Redelivery Terminal in Second Life and click "Make a Payment" to confirm your L$ hold.';
       var calloutSub = document.createElement('p');
       calloutSub.className = 'rd-callout-sub';
-      calloutSub.textContent = 'Pending payment requests stay open for 15 minutes at the kiosk.';
+      calloutSub.textContent = 'Pending payment requests stay open for 15 minutes at the kiosk. This page updates automatically once paid.';
       callout.appendChild(calloutLabel);
       callout.appendChild(calloutText);
       callout.appendChild(calloutSub);
@@ -550,18 +590,130 @@
       checkLink.href = '../check/';
       checkLink.className = 'btn primary sm';
       checkLink.textContent = 'Check order status';
+      var refreshBtn = document.createElement('button');
+      refreshBtn.type = 'button';
+      refreshBtn.className = 'btn ghost sm';
+      refreshBtn.textContent = 'Refresh status';
       var editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'btn ghost sm';
       editBtn.textContent = 'Submit another offer';
       editBtn.addEventListener('click', function () {
+        stopReceiptPolling();
         receiptBox.hidden = true;
         form.hidden = false;
         if (preSubmitCallout) preSubmitCallout.hidden = false;
       });
       actions.appendChild(checkLink);
+      actions.appendChild(refreshBtn);
       actions.appendChild(editBtn);
       receiptBox.appendChild(actions);
+
+      var announcedPaid = false;
+      var pollBusy = false;
+
+      function applyReceiptSummary() {
+        var paidCount = 0;
+        var pendingCount = 0;
+        var expiredCount = 0;
+        var pendingNames = [];
+
+        trackedItems.forEach(function (it) {
+          if (it.status === 'paid') paidCount += 1;
+          else if (it.status === 'expired') expiredCount += 1;
+          else {
+            pendingCount += 1;
+            pendingNames.push(it.productName);
+          }
+        });
+
+        if (trackedItems.length > 0 && paidCount === trackedItems.length) {
+          kicker.textContent = 'Confirmed at your in-world terminal';
+          h3.textContent = 'Payment confirmed';
+          calloutLabel.textContent = 'Payment complete — offer locked in';
+          calloutText.textContent = 'Your L$ hold is confirmed and recorded.';
+          calloutSub.textContent = 'No further kiosk action is needed. Check your order status after launch close for final pricing and any automatic refund.';
+          refreshBtn.hidden = true;
+          stopReceiptPolling();
+          if (!announcedPaid) {
+            announcedPaid = true;
+            showToast('Kiosk payment confirmed');
+          }
+        } else if (pendingCount === 0 && expiredCount > 0) {
+          kicker.textContent = 'Kiosk request closed';
+          h3.textContent = paidCount > 0 ? 'Some requests paid, others expired' : 'Payment request expired';
+          calloutLabel.textContent = 'Action needed';
+          calloutText.textContent = 'The 15-minute window expired before payment was confirmed.';
+          calloutSub.textContent = 'Submit another offer to reopen a payment request at the kiosk.';
+          refreshBtn.hidden = true;
+          stopReceiptPolling();
+        } else if (paidCount > 0 && pendingCount > 0) {
+          kicker.textContent = 'Partially confirmed at your in-world terminal';
+          h3.textContent = 'Waiting on remaining payment';
+          calloutLabel.textContent = 'Next step — finish remaining payment';
+          calloutText.textContent = 'Still waiting for: ' + pendingNames.join(', ') + '. Click "Make a Payment" on your terminal.';
+          calloutSub.textContent = 'This page updates automatically once paid.';
+        }
+      }
+
+      function pollReceipt(isManual) {
+        if (!verification.token || pollBusy) return;
+        if (!isManual && Date.now() - receiptPollStartedAt > 15 * 60e3) {
+          stopReceiptPolling();
+          return;
+        }
+        pollBusy = true;
+        if (isManual) {
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = 'Checking...';
+        }
+        apiPost('/api/commerce/status/check', {
+          verificationToken: verification.token,
+          group: 'roadster'
+        }).then(function (statusData) {
+          var changed = false;
+          trackedItems.forEach(function (it) {
+            if (it.status !== 'pending') return;
+            var match = findMatchingEntry(statusData && statusData.entries, it);
+            if (!match) return;
+            if (match.paymentStatus === 'paid') {
+              it.status = 'paid';
+              if (it.statusEl) {
+                it.statusEl.textContent = 'Paid at kiosk';
+                it.statusEl.className = 'rd-status-value ok';
+              }
+              changed = true;
+            } else if (match.paymentStatus === 'expired') {
+              it.status = 'expired';
+              if (it.statusEl) {
+                it.statusEl.textContent = 'Expired at kiosk';
+                it.statusEl.className = 'rd-status-value warn';
+              }
+              changed = true;
+            }
+          });
+          if (changed) applyReceiptSummary();
+          else if (isManual) showToast('Still waiting for kiosk payment');
+        }).catch(function (err) {
+          if (err && err.status === 401) {
+            stopReceiptPolling();
+            if (isManual) showToast('Verification expired. Check status to refresh.');
+          }
+        }).finally(function () {
+          pollBusy = false;
+          if (isManual && !refreshBtn.hidden) {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = 'Refresh status';
+          }
+        });
+      }
+
+      refreshBtn.addEventListener('click', function () { pollReceipt(true); });
+
+      if (verification.token && trackedItems.length > 0) {
+        receiptPollStartedAt = Date.now();
+        receiptPollTimer = setInterval(function () { pollReceipt(false); }, 6000);
+      }
 
       form.hidden = true;
       if (preSubmitCallout) preSubmitCallout.hidden = true;
@@ -572,6 +724,7 @@
 
     if (editAgainBtn) {
       editAgainBtn.addEventListener('click', function () {
+        stopReceiptPolling();
         receiptBox.hidden = true;
         form.hidden = false;
         if (preSubmitCallout) preSubmitCallout.hidden = false;
@@ -641,6 +794,17 @@
     var msgEl = $('#check-msg');
     var resultsWrap = $('#check-results');
     var previewBanner = $('#check-preview-banner');
+    var checkToken = null;
+    var checkPollTimer = null;
+    var checkPollStartedAt = 0;
+    var lastPaidCount = 0;
+
+    function stopCheckPolling() {
+      if (checkPollTimer) {
+        clearInterval(checkPollTimer);
+        checkPollTimer = null;
+      }
+    }
 
     fetch(API_BASE + '/api/commerce/config?group=roadster').then(function (r) { return r.json(); }).then(function (cfg) {
       if (cfg && cfg.mode === 'preview' && previewBanner) {
@@ -688,17 +852,33 @@
     function renderResults(data) {
       resultsWrap.textContent = '';
 
+      var hasPending = Array.isArray(data.entries) && data.entries.some(function (e) {
+        return e.paymentStatus === 'pending';
+      });
+
       var header = document.createElement('div');
       header.className = 'rd-section-head';
       header.style.marginBottom = '1rem';
+      var headCopy = document.createElement('div');
       var h2 = document.createElement('h2');
       h2.textContent = 'Status for ' + data.username;
       var p = document.createElement('p');
       p.textContent = data.eventClosed
         ? 'The 3-day launch event has closed. Final results are shown below.'
         : 'The launch event is still open. Final pricing is calculated after December 30, 11:00 AM SLT.';
-      header.appendChild(h2);
-      header.appendChild(p);
+      headCopy.appendChild(h2);
+      headCopy.appendChild(p);
+      header.appendChild(headCopy);
+
+      if (hasPending && checkToken) {
+        var refreshBtn = document.createElement('button');
+        refreshBtn.type = 'button';
+        refreshBtn.className = 'btn ghost sm';
+        refreshBtn.textContent = 'Refresh status';
+        refreshBtn.addEventListener('click', function () { pollCheckStatus(true, refreshBtn); });
+        header.appendChild(refreshBtn);
+      }
+
       resultsWrap.appendChild(header);
 
       if (!data.entries || !data.entries.length) {
@@ -793,6 +973,46 @@
       resultsWrap.hidden = false;
     }
 
+    var checkPollBusy = false;
+    function pollCheckStatus(isManual, btn) {
+      if (!checkToken || checkPollBusy) return;
+      if (!isManual && Date.now() - checkPollStartedAt > 15 * 60e3) {
+        stopCheckPolling();
+        return;
+      }
+      checkPollBusy = true;
+      if (isManual && btn) {
+        btn.disabled = true;
+        btn.textContent = 'Checking...';
+      }
+      apiPost('/api/commerce/status/check', {
+        verificationToken: checkToken,
+        group: 'roadster'
+      }).then(function (data) {
+        var entries = Array.isArray(data.entries) ? data.entries : [];
+        var nextPaid = entries.filter(function (e) { return e.paymentStatus === 'paid'; }).length;
+        var nextPending = entries.some(function (e) { return e.paymentStatus === 'pending'; });
+        renderResults(data);
+        if (nextPaid > lastPaidCount) {
+          showToast('Kiosk payment confirmed');
+        } else if (isManual && nextPending) {
+          showToast('Still waiting for kiosk payment');
+        }
+        lastPaidCount = nextPaid;
+        if (!nextPending) {
+          stopCheckPolling();
+        }
+      }).catch(function (err) {
+        if (err && err.status === 401) stopCheckPolling();
+      }).finally(function () {
+        checkPollBusy = false;
+        if (isManual && btn && btn.isConnected) {
+          btn.disabled = false;
+          btn.textContent = 'Refresh status';
+        }
+      });
+    }
+
     submitBtn.addEventListener('click', function () {
       var username = normalizeAvatarInput(avatarInput.value);
       var code = String(codeInput.value || '').trim();
@@ -803,14 +1023,16 @@
         msgEl.hidden = false;
         return;
       }
+      stopCheckPolling();
       submitBtn.disabled = true;
       submitBtn.textContent = 'Checking...';
       apiPost('/api/otp/verify', {
         username: username,
         code: code
       }).then(function (verifyData) {
+        checkToken = verifyData.verificationToken;
         return apiPost('/api/commerce/status/check', {
-          verificationToken: verifyData.verificationToken,
+          verificationToken: checkToken,
           group: 'roadster'
         });
       }).then(function (data) {
@@ -818,6 +1040,15 @@
         submitBtn.disabled = false;
         msgEl.hidden = true;
         renderResults(data);
+        var entries = Array.isArray(data.entries) ? data.entries : [];
+        lastPaidCount = entries.filter(function (e) { return e.paymentStatus === 'paid'; }).length;
+        var hasPending = entries.some(function (e) {
+          return e.paymentStatus === 'pending';
+        });
+        if (hasPending && checkToken) {
+          checkPollStartedAt = Date.now();
+          checkPollTimer = setInterval(function () { pollCheckStatus(false); }, 6000);
+        }
       }).catch(function (err) {
         submitBtn.textContent = 'Check status';
         submitBtn.disabled = false;
