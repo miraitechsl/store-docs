@@ -352,7 +352,7 @@
     });
 
     // Check server integration mode
-    fetch(API_BASE + '/api/roadster/config').then(function (r) { return r.json(); }).then(function (cfg) {
+    fetch(API_BASE + '/api/commerce/config?group=roadster').then(function (r) { return r.json(); }).then(function (cfg) {
       if (cfg && cfg.mode === 'preview' && previewBanner) {
         previewBanner.hidden = false;
       }
@@ -386,7 +386,11 @@
       }
       sendCodeBtn.disabled = true;
       sendCodeBtn.textContent = 'Sending...';
-      apiPost('/api/roadster/verify/request', { username: username }).then(function (data) {
+      apiPost('/api/otp/request', {
+        username: username,
+        purpose: 'order',
+        label: 'MIRAI TECH Roadster'
+      }).then(function (data) {
         codeGroup.hidden = false;
         sendCodeBtn.textContent = 'Resend code';
         sendCodeBtn.disabled = false;
@@ -424,7 +428,10 @@
       }
       verifyCodeBtn.disabled = true;
       verifyCodeBtn.textContent = 'Verifying...';
-      apiPost('/api/roadster/verify/confirm', { username: username, code: code }).then(function (data) {
+      apiPost('/api/otp/verify', {
+        username: username,
+        code: code
+      }).then(function (data) {
         verification.token = data.verificationToken;
         verification.username = data.username;
         verification.avatarId = data.avatarId;
@@ -477,7 +484,7 @@
         card.className = 'rd-status-grid';
 
         var fields = [
-          ['Model', item.modelName, ''],
+          ['Model', item.productName || item.modelName, ''],
           ['Your max price', fmtL(item.amount), 'mono'],
           ['Payment status', 'Pending at in-world kiosk', 'warn'],
           ['Payment ID', item.paymentId, 'mono']
@@ -560,7 +567,7 @@
         return;
       }
 
-      var offers = [];
+      var items = [];
       if (selection === 'roadster-s1' || selection === 'both') {
         var s1 = Number(s1Input.value);
         if (!Number.isSafeInteger(s1) || s1 < 600) {
@@ -569,7 +576,7 @@
           s1Input.focus();
           return;
         }
-        offers.push({ model: 'roadster-s1', maxPrice: s1 });
+        items.push({ productId: 'roadster-s1', amount: s1 });
       }
       if (selection === 'roadster-r' || selection === 'both') {
         var r = Number(rInput.value);
@@ -579,14 +586,14 @@
           rInput.focus();
           return;
         }
-        offers.push({ model: 'roadster-r', maxPrice: r });
+        items.push({ productId: 'roadster-r', amount: r });
       }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
-      apiPost('/api/roadster/bids', {
+      apiPost('/api/commerce/orders', {
         verificationToken: verification.token,
-        offers: offers
+        items: items
       }).then(function (data) {
         submitBtn.textContent = 'Submit to Payment Kiosk';
         submitBtn.disabled = false;
@@ -614,7 +621,7 @@
     var resultsWrap = $('#check-results');
     var previewBanner = $('#check-preview-banner');
 
-    fetch(API_BASE + '/api/roadster/config').then(function (r) { return r.json(); }).then(function (cfg) {
+    fetch(API_BASE + '/api/commerce/config?group=roadster').then(function (r) { return r.json(); }).then(function (cfg) {
       if (cfg && cfg.mode === 'preview' && previewBanner) {
         previewBanner.hidden = false;
       }
@@ -632,7 +639,11 @@
       }
       sendBtn.disabled = true;
       sendBtn.textContent = 'Sending...';
-      apiPost('/api/roadster/status/request', { username: username }).then(function (data) {
+      apiPost('/api/otp/request', {
+        username: username,
+        purpose: 'status',
+        label: 'MIRAI TECH Roadster'
+      }).then(function (data) {
         codeGroup.hidden = false;
         sendBtn.textContent = 'Resend code';
         sendBtn.disabled = false;
@@ -698,7 +709,7 @@
         top.className = 'rd-status-top';
         var h3 = document.createElement('h3');
         h3.style.margin = '0';
-        h3.textContent = entry.modelName;
+        h3.textContent = entry.productName || entry.modelName;
         var outcomeSpan = document.createElement('span');
         outcomeSpan.className = 'rd-status-value ' + (
           entry.outcome === 'secured' ? 'ok'
@@ -714,7 +725,7 @@
         grid.className = 'rd-status-grid';
 
         var rows = [
-          ['Your max price', fmtL(entry.maxPrice), 'mono'],
+          ['Your max price', fmtL(entry.amount != null ? entry.amount : entry.maxPrice), 'mono'],
           ['Payment status', entry.paymentLabel, entry.paymentStatus === 'paid' ? 'ok' : 'warn'],
           ['Final shared price', entry.clearingPrice != null ? fmtL(entry.clearingPrice) : 'Pending close', entry.clearingPrice != null ? 'mono' : ''],
           ['Refund amount', entry.refundAmount != null ? fmtL(entry.refundAmount) : 'Calculated at close', entry.refundAmount > 0 ? 'mono warn' : 'mono']
@@ -773,7 +784,15 @@
       }
       submitBtn.disabled = true;
       submitBtn.textContent = 'Checking...';
-      apiPost('/api/roadster/status/check', { username: username, code: code }).then(function (data) {
+      apiPost('/api/otp/verify', {
+        username: username,
+        code: code
+      }).then(function (verifyData) {
+        return apiPost('/api/commerce/status/check', {
+          verificationToken: verifyData.verificationToken,
+          group: 'roadster'
+        });
+      }).then(function (data) {
         submitBtn.textContent = 'Check status';
         submitBtn.disabled = false;
         msgEl.hidden = true;
