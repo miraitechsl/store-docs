@@ -53,6 +53,8 @@
     }
   }
 
+  function friendlyHttpError(status) {
+    if (status === 401) return 'Your verification expired. Please request a new 6-digit code.';
     if (status === 403) return 'This request could not be completed from this page. Please refresh and try again.';
     if (status === 404) return 'We could not find what you requested. Please refresh and try again.';
     if (status === 409) return 'This request conflicts with an existing one. Please check your status and try again.';
