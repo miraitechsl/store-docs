@@ -53,6 +53,23 @@
     }
   }
 
+    if (status === 403) return 'This request could not be completed from this page. Please refresh and try again.';
+    if (status === 404) return 'We could not find what you requested. Please refresh and try again.';
+    if (status === 409) return 'This request conflicts with an existing one. Please check your status and try again.';
+    if (status === 429) return 'Too many attempts right now. Please wait a moment and try again.';
+    if (status >= 500) return 'Something went wrong on our side. Please try again shortly.';
+    return 'Something went wrong. Please try again.';
+  }
+
+  function sanitizeUserError(rawMsg, status) {
+    var msg = typeof rawMsg === 'string' ? rawMsg.trim() : '';
+    if (!msg) return friendlyHttpError(status);
+    if (/\/api\/|COMMERCE_ALLOWED_ORIGINS|INWORLD_SECRET|KIOSK_SECRET|sl-owlet\.shop|verificationToken|productId|CORS|Origin not allowed|Browser origin|Failed to fetch|NetworkError|Load failed|ECONN|Mongo|TypeError|SyntaxError|Unexpected token|\bundefined\b/i.test(msg)) {
+      return status ? friendlyHttpError(status) : 'Could not reach the server right now. Please try again in a moment.';
+    }
+    return msg;
+  }
+
   function apiPost(path, body) {
     return fetch(API_BASE + path, {
       method: 'POST',
@@ -61,10 +78,12 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (!r.ok) {
-          throw new Error(data.error || ('Request failed (' + r.status + ')'));
+          throw new Error(sanitizeUserError(data && data.error, r.status));
         }
         return data;
       });
+    }, function () {
+      throw new Error('Could not reach the server right now. Please try again in a moment.');
     });
   }
 
@@ -396,7 +415,7 @@
         sendCodeBtn.disabled = false;
         var msg = 'A 6-digit verification code has been sent to your avatar in Second Life. It expires in 10 minutes.';
         if (data && data.previewCode) {
-          msg = 'Preview mode active (sl-owlet.shop not linked yet). Enter code: ' + data.previewCode;
+          msg = 'Preview mode active. Enter code: ' + data.previewCode;
           if (modeNotice) {
             modeNotice.textContent = 'Test code: ' + data.previewCode;
             modeNotice.hidden = false;
@@ -649,7 +668,7 @@
         sendBtn.disabled = false;
         var text = 'A 6-digit code has been sent to your avatar in Second Life.';
         if (data && data.previewCode) {
-          text = 'Preview mode active (sl-owlet.shop not linked yet). Enter code: ' + data.previewCode;
+          text = 'Preview mode active. Enter code: ' + data.previewCode;
         }
         msgEl.textContent = text;
         msgEl.className = 'rd-success-text';
