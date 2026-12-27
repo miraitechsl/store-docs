@@ -10,7 +10,7 @@
     'roadster-r': { id: 'roadster-r', name: 'Roadster R', min: 1000 }
   };
 
-  var INWORLD_GROUP_URI = 'secondlife:///app/group/00000000-0000-0000-0000-000000000000/about';
+  var INWORLD_GROUP_URI = 'secondlife:///app/group/cf0e77f7-f8ae-2ab5-2651-e192a9ed5a5d/about';
   var STEPS_KEY = 'mt-roadster-steps';
 
   // Production calls https://sl-owlet.shop; local hosts and ?env=staging call https://staging.sl-owlet.shop.
