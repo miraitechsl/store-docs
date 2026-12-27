@@ -2,15 +2,15 @@
 (function () {
   'use strict';
 
-  var LAUNCH_START_MS = Date.parse('2026-12-26T11:00:00-08:00');
-  var LAUNCH_END_MS = Date.parse('2026-12-29T11:00:00-08:00');
+  var LAUNCH_START_MS = Date.parse('2026-12-27T11:00:00-08:00');
+  var LAUNCH_END_MS = Date.parse('2026-12-30T11:00:00-08:00');
 
   var MODELS = {
     'roadster-s1': { id: 'roadster-s1', name: 'Roadster S1', min: 600 },
     'roadster-r': { id: 'roadster-r', name: 'Roadster R', min: 1000 }
   };
 
-  var INWORLD_GROUP_URI = 'secondlife:///app/group/cf0e77f7-f8ae-2ab5-2651-e192a9ed5a5d/about';
+  var INWORLD_GROUP_URI = 'secondlife:///app/group/00000000-0000-0000-0000-000000000000/about';
   var STEPS_KEY = 'mt-roadster-steps';
 
   // Production calls https://sl-owlet.shop; local hosts and ?env=staging call https://staging.sl-owlet.shop.
@@ -696,7 +696,7 @@
       var p = document.createElement('p');
       p.textContent = data.eventClosed
         ? 'The 3-day launch event has closed. Final results are shown below.'
-        : 'The launch event is still open. Final pricing is calculated after December 29, 11:00 AM SLT.';
+        : 'The launch event is still open. Final pricing is calculated after December 30, 11:00 AM SLT.';
       header.appendChild(h2);
       header.appendChild(p);
       resultsWrap.appendChild(header);
